@@ -19,6 +19,13 @@ class ApiClient {
     return this.token;
   }
 
+  // Add this method to your ApiClient class
+  async markAsRead(ticketId: number): Promise<{ message: string }> {
+  return this.request(`/tickets/${ticketId}/chat/read`, {
+    method: 'POST',
+  });
+  }
+
   private async request(endpoint: string, options: RequestInit = {}) {
     const url = `${API_BASE_URL}${endpoint}`;
     const token = this.getToken();
